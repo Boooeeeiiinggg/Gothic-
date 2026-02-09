@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gothic Tours & Travel - Ride Bold. Travel Different.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #00c853;
+            --dark-green: #009624;
+            --light-green: #5efc82;
+            --black: #121212;
+            --dark-gray: #1e1e1e;
+            --medium-gray: #2d2d2d;
+            --light-gray: #e0e0e0;
+            --white: #f5f5f5;
+            --accent: #b39ddb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            text-shadow: 0 0 10px rgba(0, 200, 83, 0.3);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+        
+        .section-title-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+        }
+        
+        a {
+            color: var(--primary-green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--light-green);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--black);
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .btn:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-green);
+            color: var(--black);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+        
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .logo-text span {
+            color: var(--primary-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            font-weight: 600;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1931&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: var(--light-gray);
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Intro Section */
+        .intro {
+            background-color: var(--dark-gray);
+        }
+        
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .intro-text {
+            flex: 1;
+        }
+        
+        .intro-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--black);
+        }
+        
+        .section-title-center {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--dark-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-green);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 200, 83, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Testimonials Slider */
+        .testimonials {
+            background-color: var(--dark-gray);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .testimonial-slide {
+            display: none;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .testimonial-text:before, .testimonial-text:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary-green);
+            position: absolute;
+            opacity: 0.5;
+        }
+        
+        .testimonial-text:before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background-color: var(--primary-green);
+        }
+        
+        /* Client Reviews Section */
+        .client-reviews {
+            background-color: var(--black);
+        }
+        
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .review-card {
+            background-color: var(--dark-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-green);
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 200, 83, 0.1);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+        
+        .review-info h4 {
+            margin-bottom: 0.3rem;
+            color: var(--light-green);
+        }
+        
+        .review-stars {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-stars i {
+            margin-right: 0.2rem;
+        }
+        
+        .review-date {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        .review-content {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .review-service {
+            display: inline-block;
+            background-color: var(--medium-gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Fleet Section - Toyota Shark 5L Focus */
+        .fleet {
+            background-color: var(--black);
+        }
+        
+        .fleet-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .fleet-feature {
+            display: flex;
+            align-items: center;
+            background-color: var(--dark-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .fleet-feature.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .fleet-image {
+            flex: 1;
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .fleet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .fleet-feature:hover .fleet-image img {
+            transform: scale(1.05);
+        }
+        
+        .fleet-details {
+            flex: 1;
+            padding: 2.5rem;
+        }
+        
+        .fleet-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .spec-icon {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+        }
+        
+        .fleet-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .fleet-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .fleet-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .fleet-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .fleet-item:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .fleet-item:hover:after {
+            opacity: 1;
+        }
+        
+        /* Booking Section with Pochi La Biashara */
+        .booking {
+            background-color: var(--dark-gray);
+        }
+        
+        .booking-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .booking-form {
+            background-color: var(--black);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: var(--medium-gray);
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+        
+        .booking-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .confirmation-message {
+            display: none;
+            padding: 2rem;
+            background-color: var(--black);
+            border-radius: 8px;
+            margin-top: 2rem;
+            text-align: center;
+            border-left: 4px solid var(--primary-green);
+        }
+        
+        .confirmation-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Pochi La Biashara Payment Options */
+        .payment-section {
+            margin-top: 2rem;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .payment-option.recommended {
+            border: 2px solid #00c853;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.2);
+        }
+        
+        .payment-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: linear-gradient(135deg, #00c853, #009624);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 1;
+        }
+        
+        .payment-option {
+            background-color: var(--black);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+        }
+        
+        .payment-header h4 {
+            margin: 0;
+            color: var(--light-green);
+        }
+        
+        .payment-subtitle {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            margin-top: 2px;
+        }
+        
+        .payment-instructions {
+            font-size: 0.95rem;
+        }
+        
+        .payment-instructions p {
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .payment-instructions strong {
+            color: var(--light-green);
+        }
+        
+        .pochi-benefits {
+            background-color: rgba(0, 200, 83, 0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid #00c853;
+        }
+        
+        .pochi-benefits p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .pochi-details, .bank-details {
+            background-color: var(--dark-gray);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--light-green);
+            min-width: 120px;
+        }
+        
+        .detail-value {
+            flex: 1;
+            font-family: 'Courier New', monospace;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .copy-btn {
+            background-color: var(--primary-green);
+            color: var(--black);
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background-color: var(--light-green);
+            transform: translateY(-2px);
+        }
+        
+        .pochi-steps {
+            background-color: rgba(0, 124, 0, 0.1);
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            border-left: 3px solid #007c00;
+        }
+        
+        .pochi-steps h5 {
+            color: #00c900;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .pochi-steps h5:before {
+            content: '✓';
+            background-color: #00c900;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .pochi-steps ol {
+            margin-left: 1.5rem;
+            margin-bottom: 0;
+        }
+        
+        .pochi-steps li {
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .highlight {
+            background-color: rgba(0, 200, 83, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 700;
+            color: var(--light-green);
+        }
+        
+        .payment-btn {
+            width: 100%;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.9rem;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .pochi-btn {
+            background: linear-gradient(135deg, #00c853, #007c00);
+            color: white;
+        }
+        
+        .pochi-btn:hover {
+            background: linear-gradient(135deg, #00e853, #009900);
+            transform: translateY(-3px);
+        }
+        
+        .bank-btn {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .bank-btn:hover {
+            background-color: #0088ff;
+            transform: translateY(-3px);
+        }
+        
+        .call-btn {
+            background-color: #ff6b00;
+            color: white;
+        }
+        
+        .call-btn:hover {
+            background-color: #ff8533;
+            transform: translateY(-3px);
+        }
+        
+        .cash-info {
+            background-color: rgba(255, 107, 0, 0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 3px solid #ff6b00;
+        }
+        
+        .cash-info ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .important-note {
+            background-color: rgba(255, 193, 7, 0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border-left: 3px solid #ffc107;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .important-note i {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+        
+        .important-note div {
+            flex: 1;
+        }
+        
+        .payment-security {
+            background-color: rgba(0, 200, 83, 0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--primary-green);
+        }
+        
+        .payment-security i {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+        }
+        
+        .note {
+            background-color: rgba(0, 123, 255, 0.1);
+            padding: 0.8rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            border-left: 3px solid #007bff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .note i {
+            color: #007bff;
+        }
+        
+        /* Gallery */
+        .gallery {
+            background-color: var(--black);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 200, 83, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover:after {
+            opacity: 1;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 200, 83, 0.2);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            color: var(--primary-green);
+        }
+        
+        /* Contact */
+        .contact {
+            background-color: var(--dark-gray);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            min-width: 30px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--medium-gray);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        .map-container {
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: var(--medium-gray);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--light-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .intro-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .fleet-feature, .fleet-feature.reverse {
+                flex-direction: column;
+            }
+            
+            .fleet-image {
+                height: 300px;
+                width: 100%;
+            }
+            
+            .reviews-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(18, 18, 18, 0.98);
+                padding: 1rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 80%;
+                max-width: 300px;
+            }
+            
+            .fleet-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .fleet-specs {
+                grid-template-columns: 1fr;
+            }
+            
+            .reviews-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 3rem 0;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .booking-form {
+                padding: 1.5rem;
+            }
+            
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+            
+            .fleet-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .fleet-details {
+                padding: 1.5rem;
+            }
+            
+            .payment-btn {
+                padding: 0.8rem 1rem;
+                font-size: 1rem;
+            }
+            
+            .review-card {
+                padding: 1.5rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .detail-label {
+                min-width: auto;
+                margin-bottom: 5px;
+            }
+            
+            .detail-value {
+                width: 100%;
+            }
+            
+            .copy-btn {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <div class="logo-text">GOTHIC <span>TOURS</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#fleet">Our Vehicle</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ride Bold. Travel Different.</h1>
+                <p>Experience premium travel with Gothic Tours & Travel. Our Toyota Shark 5L fleet and professional drivers ensure your journey is comfortable, stylish, and unforgettable.</p>
+                <div class="hero-btns">
+                    <a href="#booking" class="btn">Book Now</a>
+                    <a href="#fleet" class="btn btn-outline">View Vehicle</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>About Gothic Tours</h2>
+                    <p>Gothic Tours & Travel is a premium transportation service specializing in luxury travel experiences. Founded on the principles of excellence, reliability, and style, we cater to clients who demand the best.</p>
+                    <p>Our team of professional drivers and meticulously maintained Toyota Shark 5L fleet ensure that every journey is not just a ride, but an experience to remember. Whether you need airport transfers, corporate travel, or a special occasion vehicle, we've got you covered.</p>
+                    <p>With our distinctive green and black aesthetic, we stand out from the crowd — just like our clients.</p>
+                </div>
+                <div class="intro-image">
+                    <img src="https://images.unsplash.com/photo-1551836026-d5c2c0b4d1a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Luxury vehicle interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="services">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Our Services</h2>
+                <p>We offer a wide range of premium transportation services</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Airport Transfers</h3>
+                    <p>Timely and comfortable airport transfers to and from all major airports.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Weddings</h3>
+                    <p>Make your special day even more memorable with our luxury wedding cars.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Corporate Travel</h3>
+                    <p>Professional transportation for business meetings, events, and corporate functions.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#services" class="btn">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Featured Testimonials</h2>
+                <p>What our clients say about our services</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-text">
+                        Gothic Tours provided exceptional service for our wedding. The Toyota Shark 5L was immaculate, the driver was professional, and they arrived exactly on time. Highly recommended!
+                    </div>
+                    <div class="testimonial-author">- Paps</div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        I use Gothic Tours for all my airport transfers. Their reliability and professional service with the Toyota Shark 5L give me peace of mind when traveling for business.
+                    </div>
+                    <div class="testimonial-author">- Jones</div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        The road trip we booked with Gothic Tours was fantastic! Comfortable Toyota Shark 5L, knowledgeable driver, and a truly memorable experience. Perfect for family trips!
+                    </div>
+                    <div class="testimonial-author">- Happiness with Chichi</div>
+                </div>
+                
+                <div class="slider-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section class="client-reviews" id="reviews">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Client Reviews</h2>
+                <p>Read what our customers have to say about their experiences</p>
+            </div>
+            
+            <div class="reviews-container">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Paps</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-date">2 weeks ago</div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Absolutely perfect service for our wedding day! The Toyota Shark 5L was spotless, arrived early, and the driver was incredibly professional. Made our special day even more memorable."
+                    </div>
+                    <span class="review-service">Wedding Service</span>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Jones</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-date">1 month ago</div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "As a frequent business traveler, I rely on Gothic Tours for all my airport transfers. Their Toyota Shark 5L is always clean, comfortable, and their drivers are punctual and professional."
+                    </div>
+                    <span class="review-service">Airport Transfer</span>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Happiness with Chichi</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="review-date">3 weeks ago</div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Our family road trip with Gothic Tours was amazing! The Toyota Shark 5L had plenty of space for all 12 of us, was very comfortable for the long journey, and our driver was knowledgeable about the route."
+                    </div>
+                    <span class="review-service">Road Trip</span>
+                </div>
+                
+                <!-- Review 4 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Sarah M.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-date">2 months ago</div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Used Gothic Tours for our corporate event transportation. They handled 15 executives perfectly, were on time for every pickup, and the vehicles were immaculate. Highly professional service!"
+                    </div>
+                    <span class="review-service">Corporate Travel</span>
+                </div>
+                
+                <!-- Review 5 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Michael K.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-date">1 week ago</div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Emergency airport pickup at midnight and Gothic Tours delivered perfectly! Driver was waiting at arrivals, helped with luggage, and got me home safely. Reliable service when it matters most."
+                    </div>
+                    <span class="review-service">Airport Transfer</span>
+                </div>
+                
+                <!-- Review 6 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>The Johnson Family</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-date">3 months ago</div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Booked the Toyota Shark 5L for our family reunion transportation. Spacious enough for all 16 family members, comfortable seats, and the driver was friendly and accommodating. Excellent service!"
+                    </div>
+                    <span class="review-service">Family Transport</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#booking" class="btn">Book Your Ride Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section - Toyota Shark 5L Focus -->
+    <section class="fleet" id="fleet">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Our Premium Fleet</h2>
+                <p>Experience travel in our Toyota Shark 5L</p>
+            </div>
+            
+            <div class="fleet-intro">
+                <p>At Gothic Tours & Travel, we specialize in the Toyota Shark 5L - a vehicle that combines luxury, comfort, and reliability. Our fleet is meticulously maintained to ensure your journey is smooth, safe, and stylish.</p>
+            </div>
+            
+            <!-- Main Vehicle Feature -->
+            <div class="fleet-feature">
+                <div class="fleet-image">
+                    <img src="https://images.unsplash.com/photo-1555212697-194d092e3b8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Toyota Shark 5L">
+                </div>
+                <div class="fleet-details">
+                    <h3>Toyota Shark 5L</h3>
+                    <p>The Toyota Shark 5L is our flagship vehicle, offering premium comfort and style for all your travel needs. With spacious interiors and advanced features, it's perfect for both short trips and long journeys.</p>
+                    
+                    <div class="fleet-specs">
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-users"></i></div>
+                            <div>Capacity: Up to 17 passengers</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-snowflake"></i></div>
+                            <div>Air Conditioning</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-music"></i></div>
+                            <div>Premium Sound System</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-wifi"></i></div>
+                            <div>Free WiFi</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-plug"></i></div>
+                            <div>Charging Ports</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-suitcase"></i></div>
+                            <div>Spacious Luggage</div>
+                        </div>
+                    </div>
+                    
+                    <p><strong>Perfect for:</strong> Airport transfers, corporate travel, family trips, weddings, events, and road trips.</p>
+                    
+                    <a href="#booking" class="btn" style="margin-top: 1.5rem;">Book This Vehicle</a>
+                </div>
+            </div>
+            
+            <!-- Fleet Gallery -->
+            <div class="section-title-center">
+                <h3>Our Toyota Shark 5L Gallery</h3>
+                <p>Take a closer look at our premium vehicle</p>
+            </div>
+            
+            <div class="fleet-gallery" id="fleet-gallery">
+                <!-- Fleet images will be loaded from your images -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section with Pochi La Biashara -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Book Your Ride</h2>
+                <p>Fill out the form below to book our Toyota Shark 5L</p>
+            </div>
+            
+            <div class="booking-container">
+                <div class="booking-info">
+                    <h3>Booking Information</h3>
+                    <p>All bookings require at least 24 hours notice for standard service. For same-day bookings, please call us directly.</p>
+                    <p>We require a 30% deposit to secure your booking, with the balance payable on the day of service.</p>
+                    <p>Cancellations must be made at least 48 hours in advance for a full refund of your deposit.</p>
+                    
+                    <div class="payment-section">
+                        <h3><i class="fas fa-money-bill-wave"></i> Secure Payment Options</h3>
+                        <p>Choose your preferred payment method. All payments are secured.</p>
+                        
+                        <div class="payment-options">
+                            <!-- Option 1: Pochi La Biashara (RECOMMENDED) -->
+                            <div class="payment-option recommended">
+                                <div class="payment-badge">
+                                    <i class="fas fa-crown"></i> RECOMMENDED
+                                </div>
+                                <div class="payment-header">
+                                    <i class="fas fa-shield-alt payment-icon" style="color: #00c853;"></i>
+                                    <div>
+                                        <h4>Pochi La Biashara</h4>
+                                        <p class="payment-subtitle">No Reversals • Instant • Secure</p>
+                                    </div>
+                                </div>
+                                <div class="payment-instructions">
+                                    <div class="pochi-benefits">
+                                        <p><i class="fas fa-check-circle" style="color: #00c853;"></i> <strong>No chargebacks</strong> - Payments cannot be reversed</p>
+                                        <p><i class="fas fa-check-circle" style="color: #00c853;"></i> <strong>Instant confirmation</strong> - Booking confirmed immediately</p>
+                                        <p><i class="fas fa-check-circle" style="color: #00c853;"></i> <strong>Low fees</strong> - Better rates than regular M-Pesa</p>
+                                    </div>
+                                    
+                                    <div class="pochi-details">
+                                        <div class="detail-item">
+                                            <span class="detail-label">Till Number:</span>
+                                            <span class="detail-value" id="pochi-till">713886602</span>
+                                            <button class="copy-btn" data-copy="713886602">
+                                                <i class="fas fa-copy"></i> Copy
+                                            </button>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Business Name:</span>
+                                            <span class="detail-value">GOTHIC TOURS</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="pochi-steps">
+                                        <h5>How to Pay via Pochi La Biashara:</h5>
+                                        <ol>
+                                            <li>Go to <strong>M-Pesa</strong> on your phone</li>
+                                            <li>Select <strong>"Lipa Na M-Pesa"</strong></li>
+                                            <li>Select <strong>"Buy Goods and Services"</strong></li>
+                                            <li>Enter Till Number: <strong class="highlight">713886602</strong></li>
+                                            <li>Enter Amount (30% deposit required)</li>
+                                            <li>Enter your M-Pesa PIN</li>
+                                            <li>Press OK to send</li>
+                                            <li>Send payment confirmation to us via WhatsApp</li>
+                                        </ol>
+                                    </div>
+                                    
+                                    <button class="btn payment-btn pochi-btn" id="pochi-pay-btn">
+                                        <i class="fab fa-whatsapp"></i> Send Payment Confirmation
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Option 2: Bank Transfer -->
+                            <div class="payment-option">
+                                <div class="payment-header">
+                                    <i class="fas fa-university payment-icon" style="color: #0066cc;"></i>
+                                    <div>
+                                        <h4>Bank Transfer</h4>
+                                        <p class="payment-subtitle">Corporate Accounts • SWIFT</p>
+                                    </div>
+                                </div>
+                                <div class="payment-instructions">
+                                    <div class="bank-details">
+                                        <div class="detail-item">
+                                            <span class="detail-label">Bank:</span>
+                                            <span class="detail-value">Equity Bank</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Account Name:</span>
+                                            <span class="detail-value">GOTHIC TOURS & TRAVEL</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Account Number:</span>
+                                            <span class="detail-value">1234567890</span>
+                                            <button class="copy-btn" data-copy="1234567890">
+                                                <i class="fas fa-copy"></i> Copy
+                                            </button>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Branch:</span>
+                                            <span class="detail-value">Nairobi CBD</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Swift Code:</span>
+                                            <span class="detail-value">EQBLKENA</span>
+                                            <button class="copy-btn" data-copy="EQBLKENA">
+                                                <i class="fas fa-copy"></i> Copy
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="note">
+                                        <i class="fas fa-clock"></i> Bank transfers may take 1-2 hours to reflect
+                                    </div>
+                                    
+                                    <button class="btn payment-btn bank-btn" id="bank-copy-btn">
+                                        <i class="fas fa-copy"></i> Copy All Bank Details
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Option 3: Cash on Delivery -->
+                            <div class="payment-option">
+                                <div class="payment-header">
+                                    <i class="fas fa-money-bill-wave payment-icon" style="color: #ff6b00;"></i>
+                                    <div>
+                                        <h4>Cash Payment</h4>
+                                        <p class="payment-subtitle">Pay Driver • M-Pesa to Driver</p>
+                                    </div>
+                                </div>
+                                <div class="payment-instructions">
+                                    <div class="cash-info">
+                                        <p><i class="fas fa-info-circle"></i> Pay directly to the driver on arrival.</p>
+                                        <p><strong>Available options:</strong></p>
+                                        <ul>
+                                            <li>Cash (KES)</li>
+                                            <li>M-Pesa to driver's personal number</li>
+                                            <li>M-Pesa to driver's Pochi La Biashara</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="important-note">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <div>
+                                            <strong>Important:</strong> For cash payments, booking must be confirmed by phone call. Full payment required before departure.
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn payment-btn call-btn" id="call-now-btn">
+                                        <i class="fas fa-phone"></i> Call to Confirm Cash Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-security">
+                            <i class="fas fa-lock"></i>
+                            <span>All payments are secure. Your booking is confirmed instantly upon payment.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="confirmation-message" id="confirmation-message">
+                        <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary-green); margin-bottom: 1rem;"></i>
+                        <h3>Booking Submitted!</h3>
+                        <p>Thank you for your booking request. We've received your details and will contact you shortly to confirm your ride.</p>
+                        <p>You can also contact us directly at <strong>+254713886602</strong> for immediate assistance.</p>
+                    </div>
+                </div>
+                
+                <form class="booking-form" id="booking-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Date *</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Time *</label>
+                        <input type="time" id="time" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pickup">Pickup Location *</label>
+                        <input type="text" id="pickup" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="destination">Destination *</label>
+                        <input type="text" id="destination" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="passengers">Number of Passengers *</label>
+                        <select id="passengers" class="form-control" required>
+                            <option value="">Select number</option>
+                            <option value="1-5">1-5 passengers</option>
+                            <option value="6-10">6-10 passengers</option>
+                            <option value="11-15">11-15 passengers</option>
+                            <option value="16-17">16-17 passengers (Max)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service-type">Service Type *</label>
+                        <select id="service-type" class="form-control" required>
+                            <option value="">Select service</option>
+                            <option value="Airport Transfer">Airport Transfer</option>
+                            <option value="Wedding Service">Wedding Service</option>
+                            <option value="Corporate Travel">Corporate Travel</option>
+                            <option value="Private Hire">Private Hire</option>
+                            <option value="Road Trip">Road Trip</option>
+                            <option value="Tour/Safari">Tour/Safari</option>
+                            <option value="Event Transport">Event Transport</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-method">Preferred Payment Method *</label>
+                        <select id="payment-method" class="form-control" required>
+                            <option value="">Select method</option>
+                            <option value="Pochi La Biashara">Pochi La Biashara</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cash">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" class="form-control" rows="3" placeholder="Any special requirements or requests"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div style="background-color: var(--medium-gray); padding: 1rem; border-radius: 4px; margin: 1rem 0;">
+                            <p style="margin-bottom: 0.5rem;"><strong>Vehicle:</strong> Toyota Shark 5L</p>
+                            <p style="margin-bottom: 0;"><strong>Capacity:</strong> Up to 17 passengers</p>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Submit Booking</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Full Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>All Our Services</h2>
+                <p>Comprehensive transportation solutions for every need</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Weddings</h3>
+                    <p>Luxury wedding transportation with our Toyota Shark 5L for your special day.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Events</h3>
+                    <p>Transportation for concerts, parties, and special events.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Private Hire</h3>
+                    <p>Hourly private hire for personal transportation needs.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Airport Transfers</h3>
+                    <p>Reliable airport pickups and drop-offs with flight tracking.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Road Trips</h3>
+                    <p>Long-distance travel with comfortable, well-equipped Toyota Shark 5L.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-binoculars"></i>
+                    </div>
+                    <h3>Tours & Safaris</h3>
+                    <p>Guided tours and safari transportation with experienced drivers.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Corporate Travel</h3>
+                    <p>Professional transport for business executives and teams.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>VIP Service</h3>
+                    <p>Premium service with discretion for high-profile clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Gallery</h2>
+                <p>Take a look at our travel experiences</p>
+            </div>
+            
+            <div class="gallery-grid" id="gallery-container">
+                <!-- Gallery items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    </div>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title-center">
+                <h2>Contact Us</h2>
+                <p>Get in touch with Gothic Tours & Travel</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Phone Numbers</h4>
+                            <p>+254745717972</p>
+                            <p>+254713886602</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>gothichmj274@gmail.com</p>
+                            <p>bookings@gothictours.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Social Media</h4>
+                            <p>Follow us on social media</p>
+                            <div class="social-links">
+                                <a href="https://instagram.com/godz.ill.a_2.0" class="social-link" target="_blank">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://tiktok.com/@Gothic 💚" class="social-link" target="_blank">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                <a href="https://wa.me/254745717972" class="social-link" target="_blank">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marker-alt" style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary-green);"></i>
+                            <h4>Nairobi, Kenya</h4>
+                            <p>We operate throughout Kenya with our main office in Nairobi.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" class="form-control" rows="5"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">GOTHIC TOURS</div>
+                    <p>Premium travel experiences with a bold, gothic aesthetic. Ride in style with our Toyota Shark 5L fleet.</p>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#fleet">Our Vehicle</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +254713886602</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> gothichmj274@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Gothic Tours & Travel. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary-green);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/254745717972" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Your Toyota Shark 5L Images
+        const fleetImages = [
+            'IMG_9634.jpg',
+            'IMG-20251213-WA0067.jpg',
+            'IMG-20251215-WA0045.jpg',
+            'IMG-20251215-WA0047.jpg',
+            'IMG-20251215-WA0049.jpg',
+            'IMG-20251215-WA0051.jpg',
+            'IMG-20251222-WA0003.jpg',
+            'IMG-20251231-WA0037.jpg'
+        ];
+        
+        // Gallery Images (using the same images)
+        const galleryImages = [
+            'IMG_9634.jpg',
+            'IMG-20251213-WA0067.jpg',
+            'IMG-20251215-WA0045.jpg',
+            'IMG-20251215-WA0047.jpg',
+            'IMG-20251215-WA0049.jpg',
+            'IMG-20251215-WA0051.jpg',
+            'IMG-20251222-WA0003.jpg',
+            'IMG-20251231-WA0037.jpg'
+        ];
+        
+        // DOM Elements
+        const header = document.getElementById('header');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+        const fleetGallery = document.getElementById('fleet-gallery');
+        const galleryContainer = document.getElementById('gallery-container');
+        const bookingForm = document.getElementById('booking-form');
+        const confirmationMessage = document.getElementById('confirmation-message');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate fleet gallery
+            generateFleetGallery();
+            
+            // Generate gallery items
+            generateGalleryItems();
+            
+            // Set minimum date for booking to today
+            setMinBookingDate();
+            
+            // Initialize testimonial slider
+            initTestimonialSlider();
+            
+            // Initialize smooth scrolling for navigation links
+            initSmoothScrolling();
+            
+            // Initialize mobile menu
+            initMobileMenu();
+            
+            // Initialize header scroll effect
+            initHeaderScroll();
+            
+            // Initialize Pochi La Biashara payment system
+            initPochiPaymentSystem();
+        });
+
+        // Generate fleet gallery
+        function generateFleetGallery() {
+            fleetGallery.innerHTML = '';
+            
+            fleetImages.forEach((image, index) => {
+                const fleetItem = document.createElement('div');
+                fleetItem.className = 'fleet-item';
+                fleetItem.innerHTML = `
+                    <img src="${image}" alt="Toyota Shark 5L">
+                `;
+                
+                fleetItem.addEventListener('click', function() {
+                    openLightbox(image);
+                });
+                
+                fleetGallery.appendChild(fleetItem);
+            });
+        }
+
+        // Generate gallery items
+        function generateGalleryItems() {
+            galleryContainer.innerHTML = '';
+            
+            galleryImages.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `<img src="${image}" alt="Gallery image ${index + 1}">`;
+                
+                galleryItem.addEventListener('click', function() {
+                    openLightbox(image);
+                });
+                
+                galleryContainer.appendChild(galleryItem);
+            });
+        }
+
+        // Set minimum date for booking to today
+        function setMinBookingDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const minDate = `${yyyy}-${mm}-${dd}`;
+            
+            document.getElementById('date').min = minDate;
+        }
+
+        // Initialize testimonial slider
+        function initTestimonialSlider() {
+            // Auto slide every 5 seconds
+            setInterval(nextSlide, 5000);
+            
+            // Dot click events
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    goToSlide(slideIndex);
+                });
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % testimonialSlides.length;
+            goToSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonialSlides[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+        }
+
+        // Initialize Pochi La Biashara Payment System
+        function initPochiPaymentSystem() {
+            // Copy buttons functionality
+            document.querySelectorAll('.copy-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const textToCopy = this.getAttribute('data-copy');
+                    
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        // Show copied feedback
+                        const originalHTML = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                        this.style.backgroundColor = '#009624';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalHTML;
+                            this.style.backgroundColor = '';
+                        }, 2000);
+                    }).catch(err => {
+                        // Fallback for older browsers
+                        const textArea = document.createElement('textarea');
+                        textArea.value = textToCopy;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        
+                        try {
+                            document.execCommand('copy');
+                            const originalHTML = this.innerHTML;
+                            this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                            this.style.backgroundColor = '#009624';
+                            
+                            setTimeout(() => {
+                                this.innerHTML = originalHTML;
+                                this.style.backgroundColor = '';
+                            }, 2000);
+                        } catch (err) {
+                            alert('Failed to copy. Please manually copy: ' + textToCopy);
+                        }
+                        
+                        document.body.removeChild(textArea);
+                    });
+                });
+            });
+            
+            // Pochi Pay Button - Send confirmation via WhatsApp
+            document.getElementById('pochi-pay-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const phone = document.getElementById('phone').value;
+                const name = document.getElementById('full-name').value;
+                const tillNumber = document.getElementById('pochi-till').textContent;
+                
+                if (!phone || phone.length < 10) {
+                    alert('Please enter your phone number in the booking form first');
+                    document.getElementById('phone').focus();
+                    return;
+                }
+                
+                const message = `📱 POCHI LA BIASHARA PAYMENT CONFIRMATION
+
+Customer Details:
+👤 Name: ${name || 'Not provided'}
+📞 Phone: ${phone}
+
+Payment Details:
+💰 Method: Pochi La Biashara
+🏪 Till Number: ${tillNumber}
+💵 Amount: 30% deposit paid
+
+Please find attached screenshot of payment confirmation.
+
+Booking reference: GT-${Date.now().toString().slice(-6)}`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/254745717972?text=${encodedMessage}`, '_blank');
+            });
+            
+            // Copy All Bank Details
+            document.getElementById('bank-copy-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const bankDetails = `🏦 BANK TRANSFER DETAILS:
+
+Bank: Equity Bank
+Account Name: GOTHIC TOURS & TRAVEL
+Account Number: 1234567890
+Branch: Nairobi CBD
+Swift Code: EQBLKENA
+
+Please use your name as reference.`;
+                
+                navigator.clipboard.writeText(bankDetails).then(() => {
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> All Details Copied!';
+                    this.style.backgroundColor = '#009624';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                }).catch(err => {
+                    alert('Bank details copied to clipboard!\n\n' + bankDetails);
+                });
+            });
+            
+            // Call Now Button
+            document.getElementById('call-now-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open('tel:+254713886602', '_blank');
+            });
+        }
+
+        // Initialize smooth scrolling for navigation links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        mainNav.classList.remove('active');
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize mobile menu
+        function initMobileMenu() {
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                this.innerHTML = mainNav.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close menu when clicking on a link
+            document.querySelectorAll('#main-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+
+        // Initialize header scroll effect
+        function initHeaderScroll() {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Open lightbox
+        function openLightbox(imageSrc) {
+            lightboxImg.src = imageSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close lightbox
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Booking form submission
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('full-name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                pickup: document.getElementById('pickup').value,
+                destination: document.getElementById('destination').value,
+                passengers: document.getElementById('passengers').value,
+                serviceType: document.getElementById('service-type').value,
+                paymentMethod: document.getElementById('payment-method').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            // Create booking reference
+            const bookingRef = 'GT-' + Date.now().toString().slice(-6);
+            
+            // Create WhatsApp message
+            const message = `🚗 *NEW BOOKING REQUEST - GOTHIC TOURS* 🚗
+            
+📋 *Booking Reference:* ${bookingRef}
+
+👤 *Customer Details:*
+• Name: ${formData.name}
+• Phone: ${formData.phone}
+• Email: ${formData.email || 'Not provided'}
+
+📍 *Trip Details:*
+• Date: ${formData.date}
+• Time: ${formData.time}
+• Pickup: ${formData.pickup}
+• Destination: ${formData.destination}
+• Passengers: ${formData.passengers}
+• Service Type: ${formData.serviceType}
+
+💰 *Payment Method:* ${formData.paymentMethod}
+
+📝 *Additional Notes:*
+${formData.notes || 'None'}
+
+🚐 *Vehicle:* Toyota Shark 5L (17 seats)
+
+✅ *Please proceed with payment to confirm booking*`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/254745717972?text=${encodedMessage}`, '_blank');
+            
+            // Show enhanced confirmation message
+            confirmationMessage.innerHTML = `
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary-green); margin-bottom: 1rem;"></i>
+                <h3>Booking Submitted Successfully!</h3>
+                <p><strong>Booking Reference:</strong> ${bookingRef}</p>
+                <p>We've received your booking request. Please complete payment via your chosen method to secure your booking.</p>
+                <p>You'll receive a confirmation call/SMS within 30 minutes after payment.</p>
+                <p>For immediate assistance, call: <strong>+254713886602</strong></p>
+            `;
+            confirmationMessage.classList.add('show');
+            
+            // Reset form but keep payment method
+            const selectedPayment = document.getElementById('payment-method').value;
+            bookingForm.reset();
+            document.getElementById('payment-method').value = selectedPayment;
+            setMinBookingDate();
+            
+            // Scroll to confirmation message
+            setTimeout(() => {
+                confirmationMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 500);
+            
+            // Hide confirmation after 15 seconds
+            setTimeout(() => {
+                confirmationMessage.classList.remove('show');
+            }, 15000);
+        });
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+            
+            // Create WhatsApp message
+            const whatsappMessage = `New Contact Message:
+Name: ${name}
+Email: ${email}
+Message: ${message}`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/254745717972?text=${encodedMessage}`, '_blank');
+            
+            // Show success alert
+            alert('Thank you for your message! We\'ve opened WhatsApp for you to send it directly to our team.');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
